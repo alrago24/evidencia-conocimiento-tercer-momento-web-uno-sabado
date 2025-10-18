@@ -37,6 +37,34 @@ function cicloInfinito() {
 
 cicloInfinito();
 
+### Pregunta 2: Los Callbacks
+
+* **2.1.** ¿Qué es un **"callback"** en JavaScript? Explica con tus propias palabras para qué se utilizaban principalmente en el contexto asíncrono.
+* **2.2.** Investiga en internet sobre el término **"Callback Hell"** o **"Pyramid of Doom"**. Pega un ejemplo de código que lo ilustre y explica por qué esa estructura es problemática para la legibilidad y el mantenimiento del código a largo plazo.
+
+**[ESPACIO PARA TU RESPUESTA 2]**
+
+* **2.1.**
+Una función de callback es una función que se pasa a otra función como un argumento, que luego se invoca dentro de la función externa para completar algún tipo de rutina o acción.
+Por lo que leí se usaban y se usan para ejecutar una función o tarea despues de cierto tiempo(Temporizadores) o para que un código siguiera ejecutandose mientras algo tardaba en completarse. un ejemplo podría ser en las funciones en una empresa. Si necesito entregar un informe que depende de otra la respuesta de otra área sigo realizando mis funciones y una vez tenga la respuesta de otra área retomo el informe y lo entrego.
+
+* **2.2.**
+Callback Hell (el “infierno de los callbacks”) es un término que se usa en JavaScript para describir una situación en la que los callbacks están anidados unos dentro de otros de forma excesiva, lo que hace que el código sea:
+
+difícil de leer, complicado de mantener, y propenso a errores.
+
+hacerTarea1(function(resultado1) {
+  hacerTarea2(resultado1, function(resultado2) {
+    hacerTarea3(resultado2, function(resultado3) {
+      hacerTarea4(resultado3, function(resultado4) {
+        console.log("¡Por fin terminamos!");
+      });
+    });
+  });
+});
+
+Esto genera una “pirámide de la perdición” un código que crece hacia la derecha y se vuelve muy difícil de entender. Al anidar tantas funciones se vuelve muy complejo el mantenimiento del mismo y por ende muy dificil de entender al momento de tener que generar un cambio o una actualización en el proyecto.
+
 
 
 

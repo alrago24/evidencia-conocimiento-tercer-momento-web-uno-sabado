@@ -20,7 +20,7 @@
 
 ---
 
-### Pregunta 3: El Mundo de las APIs 
+### Pregunta 3: El Mundo de las APIs
 
 * **3.1.** ¿Qué es una **API** ? Explícalo de forma sencilla, como si se lo estuvieras explicando a alguien que no es programador.
 * **3.2.** ¿Qué es una **API REST**? Describe brevemente sus características principales o principios.

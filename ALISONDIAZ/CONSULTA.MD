@@ -65,9 +65,89 @@ hacerTarea1(function(resultado1) {
 
 Esto genera una “pirámide de la perdición” un código que crece hacia la derecha y se vuelve muy difícil de entender. Al anidar tantas funciones se vuelve muy complejo el mantenimiento del mismo y por ende muy dificil de entender al momento de tener que generar un cambio o una actualización en el proyecto.
 
+### Pregunta 3: El Mundo de las APIs
 
+* **3.1.** ¿Qué es una **API** ? Explícalo de forma sencilla, como si se lo estuvieras explicando a alguien que no es programador.
+* **3.2.** ¿Qué es una **API REST**? Describe brevemente sus características principales o principios.
+* **3.3.** ¿Qué es un **Endpoint**? En el contexto de la API de Rick and Morty (`https://rickandmortyapi.com/api/character/2`), ¿qué parte de la URL representa el endpoint y qué información específica esperarías obtener de él?
+* **3.4.** ¿Para qué sirve una herramienta como **Postman** o **Thunder Client** (la extensión de VS Code)? Describe su función principal en el desarrollo de software.
+* **3.5. Códigos de Estado HTTP:** Investiga y explica qué representa cada una de las siguientes familias de códigos de estado. Para cada familia, menciona al menos un ejemplo de código específico y lo que significa. 🆕
+    * **Codigos (100-199):** ¿Cuál es su propósito general?, ¿Qué indican este tipo de respuestas?
+    * **Codigos (200-299):** ¿Cuál es su propósito general?, ¿Qué indican este tipo de respuestas?
+    * **Codigos (300-399):** ¿Cuál es su propósito general?, ¿Qué indican este tipo de respuestas?
+    * **Codigos (400-499):** ¿Cuál es su propósito general?, ¿Qué indican este tipo de respuestas?
+    * **Codigos (500-599):** ¿Cuál es su propósito general?, ¿Qué indican este tipo de respuestas?
 
+**[ESPACIO PARA TU RESPUESTA 3]**
+* **3.1.**
+API significa Application Programming Interface o Interfaz de Programación de Aplicaciones.
+En palabras simples, una API es un conjunto de reglas y herramientas que permite que diferentes programas o sistemas se comuniquen entre sí.
+Para entenderlo de forma sencilla es el enlace entre una solicitud(cliente) y una respuesta(Servidor). Un ejemplo sería como cuando pedimos un domicilio. Nosotros somos los clientes, la tienda sería el Servidor y el domiciliario seía el API que es el que genera la conexión entre las dos partes.
 
+* **3.2.**
+Una API REST (o RESTful API) es un tipo de API que sigue un conjunto de principios y reglas llamadas REST (Representational State Transfer) para permitir la comunicación entre sistemas a través de Internet, normalmente usando HTTP.
+Una API REST permite que una aplicación pida o envíe información a otra usando URLs (direcciones web) y los métodos HTTP estándar como:
+
+GET → Obtener datos
+POST → Enviar nuevos datos
+PUT → Actualizar datos existentes
+DELETE → Eliminar datos
+
+Características principales o principios:
+**Basada en recursos**
+*Todo en una API REST se trata como un recurso (por ejemplo: usuarios, productos, pedidos). - *Cada recurso tiene su propio identificador único (URL)
+**Uso de métodos HTTP estándar**
+*GET → Leer datos - * POST → Crear datos - * PUT / PATCH → Actualizar datos - * DELETE → Eliminar datos
+**Sin estado (Stateless)**
+*Cada petición que el cliente hace al servidor es independiente. - * El servidor no guarda información de peticiones anteriores; todo lo que necesita saber llega en la misma solicitud.
+**Representaciones múltiples**
+Los datos pueden enviarse o recibirse en diferentes formatos, aunque el más común es JSON (también puede ser XML, HTML, etc.).
+**Uso de URIs uniformes**
+Cada recurso tiene una dirección única (URI) que lo identifica de manera clara y predecible.
+Ejemplo: /usuarios, /usuarios/1, /productos/15
+**Interfaz uniforme (Uniform Interface)**
+*Todas las APIs REST deben comportarse de manera consistente. - *Esto facilita que diferentes aplicaciones puedan comunicarse sin problemas.
+**Arquitectura cliente-servidor**
+* El cliente (por ejemplo, una app o navegador) y el servidor están separados. - * El cliente solo se encarga de mostrar la información, y el servidor de procesarla y devolverla.
+**Caché**
+Las respuestas del servidor pueden almacenarse temporalmente para evitar pedir los mismos datos varias veces, lo que mejora el rendimiento.
+
+**3.3.**
+En una API, un endpoint es simplemente una dirección (URL) a la que el cliente puede enviar una solicitud para acceder o manipular un recurso.
+Un endpoint es como una puerta específica dentro de una API que te permite hacer algo concreto —por ejemplo, obtener una lista de usuarios, crear un pedido o eliminar un producto.
+**Endpoint:** /api/character/2
+**Información esperada:** todos los datos del personaje con ID 2
+
+* **3.4.**
+Tanto Postman como Thunder Client (la extensión de VS Code) sirven principalmente para probar, analizar y desarrollar APIs de manera práctica y visual —sin necesidad de escribir código desde cero.
+Son clientes HTTP que te permiten enviar solicitudes (GET, POST, PUT, DELETE, etc.) a una API y ver las respuestas que devuelve el servidor.
+Sirven para que los desarrolladores puedan asegurarse de que las APIs funcionan correctamente antes o durante la creación de una aplicación que las utilice.
+**Pruebas de endpoints:**
+Permiten enviar solicitudes HTTP (GET, POST, PUT, DELETE...) a una API y observar la respuesta real del servidor.
+**Validación de datos:**
+Ayudan a confirmar que la API devuelve la información esperada (formato correcto, código de estado adecuado, etc.).
+**Depuración (debugging):**
+Si una API falla o no responde como se espera, estas herramientas permiten detectar errores rápidamente.
+**Integración entre equipos:**
+Desarrolladores back-end (que crean la API) y front-end (que la usan) pueden probar y verificar el intercambio de datos sin depender directamente del otro.
+**Documentación y automatización:**
+Algunas (como Postman) permiten documentar las pruebas y automatizarlas, para mantener la calidad del sistema en el tiempo.
+
+* **3.5. Códigos de Estado HTTP:**
+* **Codigos (100-199):** Respuestas informativas. Indican que la solicitud fue recibida y el servidor sigue procesándola, pero aún no hay una respuesta definitiva.
+Son mensajes temporales que informan al cliente que puede continuar con la solicitud o esperar una respuesta final.
+
+* **Codigos (200-299):** Respuestas exitosas. Indican que la solicitud fue recibida, comprendida y procesada correctamente por el servidor.
+El servidor cumplió con lo que se le pidió (ya sea devolver datos, crear un recurso, etc.).
+
+* **Codigos (300-399):** Redirecciones. Indican que el recurso solicitado ha cambiado de ubicación o que el cliente debe realizar otra acción para completar la solicitud.
+El cliente necesita seguir otra URL o realizar otra solicitud.
+
+* **Codigos (400-499):** Errores del cliente. Indican que la solicitud enviada por el cliente tiene un problema (por ejemplo, está mal escrita o no tiene permisos).
+El servidor recibió la solicitud, pero no puede procesarla porque el error viene del lado del cliente.
+
+* **Codigos (500-599):** Errores del servidor. Indican que el servidor falló al procesar una solicitud válida debido a un error interno.
+El problema no está en el cliente, sino en el servidor o en el código del backend.
 
 
 

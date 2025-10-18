@@ -193,5 +193,21 @@ Se usa típicamente para limpiar recursos, detener loaders, o cerrar conexiones.
 
 ------
 
+### Pregunta 5: Async/Await (Azúcar sintáctico)
+
+* **5.1.** ¿Qué son las palabras clave **`async`** y **`await`**? ¿Qué problema vienen a solucionar o mejorar en comparación con el uso de `.then()` y `.catch()`?
+* **5.2.** A menudo se dice que `async/await` es "azúcar sintáctico" sobre las Promesas. ¿Qué significa esta afirmación? Explícalo con tus palabras.
+* **5.3.** Tomando como base el código que creaste para la pregunta 4.3, reescríbelo utilizando la sintaxis `async/await` y un bloque `try...catch` para manejar tanto el caso de éxito como el de error.
+
+**[ESPACIO PARA TU RESPUESTA 5]**
+* **5.1.**
+async y await son palabras clave en programación asíncrona que permiten escribir código de manera más legible y similar a la programación síncrona, usando bloques try...catch para el manejo de errores en lugar de .then() y .catch(). async se usa para declarar una función que devolverá una Promesa, mientras que await pausa la ejecución de esa función hasta que la Promesa se resuelve, simplificando el encadenamiento de operaciones asíncronas y mejorando la gestión de errores.
+**async y await** no son un reemplazo directo de .then() y .catch() sino un "azúcar sintáctico" que soluciona los problemas de legibilidad y manejo de errores que surgen al encadenar múltiples operaciones asíncronas con .then().
+**Mejoran la legibilidad:** Reducen la anidación y simplifican la sintaxis, haciendo que el código asíncrono se parezca más al síncrono.
+**Facilitan el manejo de errores:** Permiten usar bloques try...catch para centralizar el manejo de errores, lo que es más intuitivo para muchos desarrolladores que la cadena de .catch().
+
+* **5.2.**
+La afirmación "Azúcar Sintáctico" hace referencia a que es una forma más práctica o cómoda de realizar un código que ya existe. Es como la evolución del manejo de un código o un proceso que lo vuelve más entendible y más "facil" de manejar. En lo personal lo podría definir como evolución de un manejo buscando practicidad.
+
 
 

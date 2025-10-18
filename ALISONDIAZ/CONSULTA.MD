@@ -37,6 +37,8 @@ function cicloInfinito() {
 
 cicloInfinito();
 
+------
+
 ### Pregunta 2: Los Callbacks
 
 * **2.1.** ¿Qué es un **"callback"** en JavaScript? Explica con tus propias palabras para qué se utilizaban principalmente en el contexto asíncrono.
@@ -64,6 +66,8 @@ hacerTarea1(function(resultado1) {
 });
 
 Esto genera una “pirámide de la perdición” un código que crece hacia la derecha y se vuelve muy difícil de entender. Al anidar tantas funciones se vuelve muy complejo el mantenimiento del mismo y por ende muy dificil de entender al momento de tener que generar un cambio o una actualización en el proyecto.
+
+------
 
 ### Pregunta 3: El Mundo de las APIs
 
@@ -149,6 +153,45 @@ El servidor recibió la solicitud, pero no puede procesarla porque el error vien
 * **Codigos (500-599):** Errores del servidor. Indican que el servidor falló al procesar una solicitud válida debido a un error interno.
 El problema no está en el cliente, sino en el servidor o en el código del backend.
 
+------
+
+### Pregunta 4: Las Promesas (La solución elegante)
+
+* **4.1.** ¿Qué es una **Promesa (`Promise`)** en JavaScript? Describe detalladamente sus tres estados posibles: `pending`, `fulfilled` y `rejected`.
+* **4.2.** ¿Cómo resuelven las promesas el problema del "Callback Hell"? Explica el papel que juegan los métodos `.then()`, `.catch()` y `.finally()` en el manejo de una promesa.
+
+**[ESPACIO PARA TU RESPUESTA 4]**
+* **4.1.**
+Es un objeto que representa la eventual finalización (o el fallo) de una operación asíncrona y el valor que produce esa operación.
+Una promesa es como un "acuerdo" o "promesa" de que algo pasará en el futuro:
+* Ahora no tengo el resultado, pero te prometo que lo tendrás más adelante (éxito o error).
+
+**`pending`**
+Este es el estado inicial de toda promesa.
+Significa que la operación aún no ha terminado, es decir, está en proceso.
+En este punto, no se conoce todavía el resultado: podría completarse correctamente o fallar.
+
+**`fulfilled`**
+Este estado indica que la operación asíncrona se completó correctamente y que la promesa ahora devuelve un valor exitoso a través del método .then().
+
+**`rejected`**
+Este estado indica que la operación falló por alguna razón (un error, una conexión fallida, datos inválidos, etc.).
+Cuando esto ocurre, la promesa devuelve un error manejado con .catch().
+
+* **4.2.**
+Las promesas resuelven el problema del "Callback Hell" mediante el encadenamiento de promesas, que sustituye los callbacks anidados por un flujo más lineal y legible utilizando los métodos .then() y .catch(). Esto evita la indentación excesiva, facilita la gestión de errores al agruparlos en un solo bloque .catch() y crea un código más mantenible.
+
+**`.then()`** Cuando la promesa se cumple exitosamente.
+El método .then() se ejecuta solo si la promesa fue resuelta correctamente (es decir, si su estado pasa de pending → fulfilled).
+
+**`.catch()`** Cuando la promesa falla o se rechaza.
+El método .catch() captura errores o rechazos (cuando la promesa pasa de pending → rejected).
+
+**`.finally()`** Cuando la promesa termina (éxito o error).
+El método .finally() se ejecuta siempre, sin importar si la promesa se resolvió o fue rechazada.
+Se usa típicamente para limpiar recursos, detener loaders, o cerrar conexiones.
+
+------
 
 
 
